@@ -1,15 +1,23 @@
 import Vehicule from '../models/vehicule.model.js';
-// Toutes les opérations MongoDB concernant les ateliers.
+import Location from '../models/location.model.js';
+
+// Toutes les opérations MongoDB concernant les véhicules.
 export const creerVehicule = (donnees) => Vehicule.create(donnees);
+
 export const listerVehicule = () => Vehicule.find();
-//inclureInscriptions : un paramètre booléen  qui indique si on souhaite récupérer également les inscriptions associées à cet atelier.
+
+// inclureLocations : si vrai, on récupère aussi les locations associées au véhicule.
 export const trouverVehicule = (id, inclureLocations = false) => {
   const recherche = Vehicule.findById(id);
-  // TODO 2 : si inclureInscriptions est vrai, utiliser populate('inscriptions').
   if (inclureLocations) recherche.populate('location');
   return recherche;
 };
-export const modifierVehicule = (id, marque, modele, categorie, transmission, image, annee, jour) => 
-    Client.findByIdAndUpdate(id,marque, modele, categorie, transmission, image, annee, jour);
 
-export const supprimerVehicule = (id) => Client.findByIdAndDelete(id);
+// Modifie uniquement les champs transmis, avec validation du schéma.
+export const modifierVehicule = (id, donnees) =>
+  Vehicule.findByIdAndUpdate(id, donnees, { new: true, runValidators: true });
+
+// Vérifie si au moins une location utilise ce véhicule (pour retourner 409).
+export const vehiculeEstLie = (id) => Location.exists({ vehicule: id });
+
+export const supprimerVehicule = (id) => Vehicule.findByIdAndDelete(id);

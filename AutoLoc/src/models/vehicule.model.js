@@ -1,23 +1,21 @@
-import Vehicule from '../models/vehicule.model.js';
-import Location from '../models/location.model.js';
+import mongoose from 'mongoose';
 
-// Toutes les opérations MongoDB concernant les véhicules.
-export const creerVehicule = (donnees) => Vehicule.create(donnees);
+// Le schema d'un client
+const schema = new mongoose.Schema({
+  marque: { type: String, required: true, trim: true },
+  modele: { type: String, required: true, trim: true },
+  categorie: { type: String, required: true, enum: ['Berline', 'SUV', 'Sport'] },
+  transmission: { type: String, required: true, enum: ['Automatique', 'Manuelle'] },
+  image: { type: String, required: true, trim: true },
+  annee: { type: Number, required: true, min: 1900 },
+  prixJour: { type: Number, required: true, min: 1 },
+  disponible: { type: Boolean , default:true }
+}, { timestamps: true, toJSON: { virtuals: true } });
 
-export const listerVehicule = () => Vehicule.find();
+schema.virtual('location', {
+  ref:'Location',
+  localField: '_id',    // L'identifiant du vehicule
+  foreignField: 'vehicule'   // La reférence au champ vehicule dans location
+});
 
-// inclureLocations : si vrai, on récupère aussi les locations associées au véhicule.
-export const trouverVehicule = (id, inclureLocations = false) => {
-  const recherche = Vehicule.findById(id);
-  if (inclureLocations) recherche.populate('location');
-  return recherche;
-};
-
-// Modifie uniquement les champs transmis, avec validation du schéma.
-export const modifierVehicule = (id, donnees) =>
-  Vehicule.findByIdAndUpdate(id, donnees, { new: true, runValidators: true });
-
-// Vérifie si au moins une location utilise ce véhicule (pour retourner 409).
-export const vehiculeEstLie = (id) => Location.exists({ vehicule: id });
-
-export const supprimerVehicule = (id) => Vehicule.findByIdAndDelete(id);
+export default mongoose.model('Vehicule', schema);
