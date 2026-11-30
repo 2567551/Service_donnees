@@ -14,8 +14,8 @@ export const trouverClient = (id, inclureLocations = false) => {
   return recherche;
 };
 
-// A REVOIR !!!!!!!!!!!!!
-export const modifierClient = (id, nom, prenom, courriel, telephone) => 
-    Client.findByIdAndUpdate(id, nom, prenom, courriel, telephone);
+// A REVOIR !!!!!!!!!!!!! 
+export const modifierClient = (id, donees) => 
+    Client.findByIdAndUpdate(id, donees);
 
 export const supprimerClient = (id) => Client.findByIdAndDelete(id);
