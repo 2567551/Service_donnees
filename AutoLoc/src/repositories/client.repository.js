@@ -1,4 +1,5 @@
 import Client from '../models/client.model.js';
+import Location from '../models/location.model.js';
 
 // Toutes les opérations MongoDB concernant les clients.
 export const creerClient = (donnees) => Client.create(donnees);
@@ -14,8 +15,10 @@ export const trouverClient = (id, inclureLocations = false) => {
   return recherche;
 };
 
-// A REVOIR !!!!!!!!!!!!! 
 export const modifierClient = (id, donees) => 
-    Client.findByIdAndUpdate(id, donees);
+    Client.findByIdAndUpdate(id, donees, { new: true, runValidators: true });
+
+// Vérifie si au moins une location utilise ce client (pour retourner 409).
+export const clientEstLie = (id) => Location.exists({ vehicule: id });
 
 export const supprimerClient = (id) => Client.findByIdAndDelete(id);
