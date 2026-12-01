@@ -11,7 +11,7 @@ const schema = new mongoose.Schema({
 
 schema.virtual('location', {
   ref:'Location',
-  localField: '_id_client',    // L'identifiant du client
+  localField: '_id',    // L'identifiant du client
   foreignField: 'client'   // La reférence au champ client dans location
 });
 

@@ -8,5 +8,17 @@ const schema = new mongoose.Schema({
     prixTotal: {type: Number, required: true, min: 1},
     status: {type: String, required: true, enum: ['Confirmée', 'Terminée', 'Annulée']},
     
+    client: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Client',
+        required: true
+    },
 
-})
+    vehicule: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Vehicule',
+        required: true
+    }
+}, { timestamps: true });
+
+export default mongoose.model('Location', schema);
