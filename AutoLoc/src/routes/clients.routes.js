@@ -3,22 +3,29 @@ import { creerClient, listerClients, trouverClient, supprimerClient, modifierCli
 
 const router = Router();
 
-// Fonction qui retourne tout les clients
+// GET /clients : Avoir tous les clients
 router.get('/', async (req, res, next) => {
     // Essaye de récupérer la liste sinon envoie une erreur
     try { res.json(await listerClients()); }
     catch (e) { next(e); }
 });
 
+// GET /clients/:id : Avoir le client à l'id donné
 router.get('/:id', async (req, res, next) => {
+  // Essaye de récupérer le client sinon envoie une erreur
   try {
+    // Si l'id n'est pas valide
     if (!idValide(req.params.id)) {
       return res.status(400).json({ code: 400, erreur: 'Identifiant invalide.' });
     }
+
+    // Si le client n'est pas trouvé
     const client = await trouverClient(req.params.id);
     if (!client) {
       return res.status(404).json({ code: 404, erreur: 'Client introuvable.' });
     }
+
+    // Si l'id est valide et le client est retrouvé
     res.status(200).json(client);
   } catch (err) {
     next(err);
