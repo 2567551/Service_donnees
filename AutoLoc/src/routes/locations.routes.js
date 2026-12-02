@@ -6,7 +6,6 @@ import { trouverClient } from '../repositories/client.repository.js';
 import { trouverVehicule } from '../repositories/vehicule.repository.js';
 // Calculer les paramètres de pagination
 import { pagination } from '../middlewares/pagination.js';
-import { idValide } from '../core/validation.js';
 
 const router = Router();
 
@@ -38,8 +37,9 @@ router.post('/', async (req, res, next) => {
     const { client, vehicule, jours } = req.body;
 
     // Vérifier le JSON reçu AVANT d'interroger la base.
-    if (!idValide(client) || !idValide(vehicule)) {
-      return res.status(400).json({ code: 400, erreur: 'Identifiant client ou véhicule invalide' });
+    // Un identifiant mal formé est traité par errors.js (CastError -> 400).
+    if (!client || !vehicule) {
+      return res.status(422).json({ code: 422, erreur: 'client et vehicule sont obligatoires' });
     }
     if (!Number.isInteger(jours) || jours < 1) {
       return res.status(422).json({ code: 422, erreur: 'jours doit être un entier positif' });
