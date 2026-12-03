@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
-import Client from '../models/client.js';
-import Vehicule from '../models/vehicule.js';
-import Location from '../models/location.js';
+import Client from '../models/client.model.js';
+import Vehicule from '../models/vehicule.model.js';
+import Location from '../models/location.model.js';
 
 export const listerLocations = (skip) => 
     Location.find()
@@ -48,7 +48,7 @@ export const creerLocation = async ({ client, vehicule, jours }) => {
   ]) };
 };
 
-export const modifierStatutLocation = (id, donnees) =>
+export const modifierStatut = (id, donnees) =>
   Location.findByIdAndUpdate(id, donnees);
 
 export const supprimerLocation = (id) => Location.findByIdAndDelete(id);

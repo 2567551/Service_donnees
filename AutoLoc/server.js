@@ -1,4 +1,4 @@
-import app from '../app.js';
+import app from './app.js';
 
 // Point d'entrée : le serveur attend les requêtes HTTP.
 const PORT = 3000;
