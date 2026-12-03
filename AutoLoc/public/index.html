@@ -15,18 +15,31 @@
         <h2>Nos véhicules</h2>
         <section id="liste"></section>
         <h2>Ajouter un client</h2>
-        <form id="clientForm"><label>nom<input name="nom" required></label><label>prenom<input name="prenom"
-                    required></label><label>courriel<input name="courriel" required></label><label>telephone<input
-                    name="telephone" required></label><label>ville<input name="ville"
-                    required></label><button>Ajouter</button></form>
+
+        <form id="clientForm">
+            <label>nom<input name="nom" required></label>
+            <label>prenom<input name="prenom" required></label>
+            <label>courriel<input name="courriel" required></label>
+            <label>telephone<input name="telephone" required></label>
+            <label>ville<input name="ville" required></label>
+            <button>Ajouter</button>
+        </form>
+
         <h2>Nouvelle location</h2>
-        <form id="form"><label>Client<select id="client" required></select></label><label>Véhicule<select id="vehicule"
-                    required></select></label><label>Jours<input id="jours" type="number" min="1" value="1"
-                    required></label><button>Confirmer</button></form>
+        <form id="form">
+            <label>Client<select id="client" required></select></label>
+            <label>Véhicule<select id="vehicule" required></select></label>
+            <label>Jours<input id="jours" type="number" min="1" value="1" required></label>
+            <button>Confirmer</button>
+        </form>
         <p id="resultat" role="status"></p>
+
         <h2>Locations</h2>
-        <ul id="locations"></ul><button id="prev">Précédent</button> <span id="page"></span> <button
-            id="next">Suivant</button>
+        <ul id="locations"></ul>
+        <button id="prev">Précédent</button> 
+        <span id="page"></span> 
+        <button id="next">Suivant</button>
+
         <h2>Notifications Socket.IO</h2>
         <ul id="notifications"></ul>
     </main>
