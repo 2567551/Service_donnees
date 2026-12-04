@@ -4,7 +4,7 @@ import mongoose from 'mongoose';
 const schema = new mongoose.Schema({
   marque: { type: String, required: true, trim: true },
   modele: { type: String, required: true, trim: true },
-  categorie: { type: String, required: true, enum: ['Berline', 'SUV', 'Sport'] },
+  categorie: { type: String, required: true, trim: true },
   transmission: { type: String, required: true, enum: ['Automatique', 'Manuelle'] },
   image: { type: String, required: true, trim: true },
   annee: { type: Number, required: true, min: 1900 },

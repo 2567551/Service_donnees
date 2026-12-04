@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { creerVehicule,trouverVehicule, listerVehicule, modifierVehicule, supprimerVehicule } from '../repositories/vehicule.repository.js';
+import { creerVehicule,trouverVehicule, listerVehicule, modifierVehicule, supprimerVehicule, vehiculeEstLie } from '../repositories/vehicule.repository.js';
 const router = Router();
 
 
@@ -12,9 +12,6 @@ router.get('/', async (req, res, next) => {
 
 router.get('/:id', async (req, res, next) => {
   try {
-    if (!idValide(req.params.id)) {
-      return res.status(400).json({ code: 400, erreur: 'Identifiant invalide.' });
-    }
     const vehicule = await trouverVehicule(req.params.id);
     if (!vehicule) {
       return res.status(404).json({ code: 404, erreur: 'Véhicule introuvable.' });
@@ -40,9 +37,6 @@ router.post('/', async (req, res, next) => {
 // PATCH /vehicules/:id : modifier les champs transmis
 router.patch('/:id', async (req, res, next) => {
   try {
-    if (!idValide(req.params.id)) {
-      return res.status(400).json({ code: 400, erreur: 'Identifiant invalide.' });
-    }
     const vehicule = await modifierVehicule(req.params.id, req.body);
     if (!vehicule) {
       return res.status(404).json({ code: 404, erreur: 'Véhicule introuvable.' });
@@ -56,9 +50,6 @@ router.patch('/:id', async (req, res, next) => {
 // DELETE /vehicules/:id : supprimer, refusé (409) si une location l'utilise
 router.delete('/:id', async (req, res, next) => {
   try {
-    if (!idValide(req.params.id)) {
-      return res.status(400).json({ code: 400, erreur: 'Identifiant invalide.' });
-    }
     if (await vehiculeEstLie(req.params.id)) {
       return res.status(409).json({
         code: 409,
@@ -75,4 +66,5 @@ router.delete('/:id', async (req, res, next) => {
   }
 });
 
+// Un identifiant mal formé provoque une CastError : errors.js retourne 400.
 export default router;

@@ -10,9 +10,14 @@ import { pagination } from '../middlewares/pagination.js';
 const router = Router();
 
 // ROUTE GET : liste paginée. Exemple : /locations?page=2
-router.get('/', pagination, async (req, res, next) => {
+router.get('/', async (req, res, next) => {
   try {
-    const { page, limit, skip } = req.pagination;
+    const page = Number(req.query.page ?? 1); // Défaut : première page
+    if (!Number.isInteger(page) || page < 1) {
+      return res.status(400).json({ code: 400, erreur: 'page doit être un entier >= 1' });
+    }
+    const limit = 5;                    // Cinq locations par page
+    const skip = (page - 1) * limit;
     const total = await compterLocations();
     const pages = Math.max(1, Math.ceil(total / limit));
     // Une page au-delà de la dernière est invalide.

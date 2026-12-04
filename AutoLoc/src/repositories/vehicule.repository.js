@@ -17,7 +17,7 @@ export const trouverVehicule = (id, inclureLocations = false) => {
 export const modifierVehicule = (id, donnees) =>
   Vehicule.findByIdAndUpdate(id, donnees, { new: true, runValidators: true });
 
-// Vérifie si au moins une location utilise ce véhicule (pour retourner 409).
-export const vehiculeEstLie = (id) => Location.exists({ vehicule: id });
+// Nombre de locations qui utilisent ce véhicule (plus de 0 : 409).
+export const vehiculeEstLie = (id) => Location.countDocuments({ vehicule: id });
 
 export const supprimerVehicule = (id) => Vehicule.findByIdAndDelete(id);
