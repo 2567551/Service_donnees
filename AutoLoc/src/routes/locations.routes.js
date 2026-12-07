@@ -14,6 +14,7 @@ router.get('/', async (req, res, next) => {
     if (!Number.isInteger(page) || page < 1) {
       return res.status(400).json({ code: 400, erreur: 'page doit être un entier >= 1' });
     }
+    
     const limit = 5;                    // Cinq locations par page
     const skip = (page - 1) * limit;
     const total = await compterLocations();

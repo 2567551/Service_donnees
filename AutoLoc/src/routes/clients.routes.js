@@ -15,7 +15,7 @@ router.get('/:id', async (req, res, next) => {
   // Essaye de récupérer le client sinon envoie une erreur
   try {
     // Si l'id n'est pas valide
-    if (!idValide(req.params.id)) {
+    if (Number(req.params.id) || req.params.id === 0) {
       return res.status(400).json({ code: 400, erreur: 'Identifiant invalide.' });
     }
 
@@ -48,10 +48,6 @@ router.post('/', async (req, res, next) => {
 // PATCH /clients/:id : modifier les champs transmis
 router.patch('/:id', async (req, res, next) => {
   try {
-    if (!idValide(req.params.id)) {
-      return res.status(400).json({ code: 400, erreur: 'Identifiant invalide.' });
-    }
-
     const client = await modifierClient(req.params.id, req.body);
     if (!client) {
       return res.status(404).json({ code: 404, erreur: 'Client introuvable.' });
@@ -65,7 +61,7 @@ router.patch('/:id', async (req, res, next) => {
 // DELETE /clients/:id : supprimer, refusé (409) si une location l'utilise
 router.delete('/:id', async (req, res, next) => {
   try {
-    if (!idValide(req.params.id)) {
+    if (Number(req.params.id) || req.params.id === 0) {
       return res.status(400).json({ code: 400, erreur: 'Identifiant invalide.' });
     }
     if (await clientEstLie(req.params.id)) {

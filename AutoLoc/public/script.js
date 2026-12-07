@@ -276,8 +276,8 @@ async function chargerLocations(page) {
 // Charger la page voisine sans recharger toute la page.
 // =====================================================================
 
-champ('prev').onclick = executer(() => chargerLocations(pageActuelle - 1))
-champ('next').onclick = executer(() => chargerLocations(pageActuelle + 1))
+champ('prev').onclick = () => executer(() => chargerLocations(pageActuelle - 1))
+champ('next').onclick = () => executer(() => chargerLocations(pageActuelle + 1))
 
 // =====================================================================
 // BLOC 10 — NOTIFICATIONS EN TEMPS RÉEL (Socket.IO)

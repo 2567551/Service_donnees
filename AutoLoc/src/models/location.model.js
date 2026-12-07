@@ -7,7 +7,7 @@ const schema = new mongoose.Schema({
     dateLocation: {type: Date, required: true},
     jours: {type: Number, required: true, min: 1}, // minimum un jour de location
     prixTotal: {type: Number, required: true},
-    status: {type: String, required: true, enum: ['Confirmée', 'Terminée', 'Annulée']},
+    statut: {type: String, required: true, enum: ['Confirmée', 'Terminée', 'Annulée']},
     
     // le client qui est lié à la location
     // Posséde un id de type ObjectId pour MongoDB
