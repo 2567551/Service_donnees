@@ -4,8 +4,6 @@ import { creerLocation, listerLocations, compterLocations, trouverLocation, modi
 // Communiquer avec MongoDB pour vérifier les références
 import { trouverClient } from '../repositories/client.repository.js';
 import { trouverVehicule } from '../repositories/vehicule.repository.js';
-// Calculer les paramètres de pagination
-import { pagination } from '../middlewares/pagination.js';
 
 const router = Router();
 

@@ -1,7 +1,8 @@
 {
+  "type": "module",
   "dependencies": {
     "express": "^5.3.0",
     "mongoose": "^9.13.1",
-    "type": "module"
+    "socket.io": "^4.8.4"
   }
 }

@@ -3,16 +3,20 @@ import Client from '../models/client.model.js';
 import Vehicule from '../models/vehicule.model.js';
 import Location from '../models/location.model.js';
 
+// Les champs liés à afficher avec chaque location
+const POPULATION = [
+  { path: 'client', select: 'nom prenom' },
+  { path: 'vehicule', select: 'marque modele' }
+];
+
 export const listerLocations = (skip) => 
     Location.find()
-    .populate({ path: 'client', select: 'nom prenom' },
-              { path: 'vehicule', select: 'marque modele' })
+    .populate(POPULATION)
     .skip(skip);
 
 export const trouverLocation = (id) => 
     Location.findById(id)
-            .populate({ path: 'client', select: 'nom prenom' },
-                      { path: 'vehicule', select: 'marque modele' });
+                .populate(POPULATION);
 
 export const creerLocation = async ({ client, vehicule, jours }) => {
 

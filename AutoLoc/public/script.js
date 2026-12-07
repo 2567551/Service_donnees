@@ -4,7 +4,7 @@
 // Plan de gang Québec (formulaires + Socket.IO).
 //
 // PARTIE 1 (blocs 1 à 6) : véhicules, listes déroulantes, ajout d'un client.
-// PARTIE 2 (blocs 7 à 10) : TODO — location, tableau paginé, notifications.
+// PARTIE 2 (blocs 7 à 10) : location, tableau paginé, notifications.
 // =====================================================================
 
 
@@ -33,9 +33,9 @@ let pageActuelle = 1;
 // =====================================================================
 
 async function lire(reponse) {
-  const donnees = await reponse.json(); // Texte JSON → objet ou tableau JS.
-  if (!reponse.ok) throw new Error(donnees.erreur); // Exemple : 404, 409, 422.
-  return donnees;
+    const donnees = await reponse.json(); // Texte JSON → objet ou tableau JS.
+    if (!reponse.ok) throw new Error(donnees.erreur); // Exemple : 404, 409, 422.
+    return donnees;
 }
 
 // =====================================================================
@@ -45,8 +45,8 @@ async function lire(reponse) {
 // =====================================================================
 
 async function executer(action) {
-  try { await action(); }
-  catch (erreur) { champ('resultat').textContent = 'Erreur : ' + erreur.message; }
+    try { await action(); }
+    catch (erreur) { champ('resultat').textContent = 'Erreur : ' + erreur.message; }
 }
 
 // =====================================================================
@@ -57,61 +57,61 @@ async function executer(action) {
 // =====================================================================
 
 async function chargerVehicules() {
-  const reponse = await fetch('/vehicules'); // GET est la méthode par défaut.
-  const vehicules = await lire(reponse);
-  dessinerVehicules(vehicules);
-  remplirVehicules(vehicules);
+    const reponse = await fetch('/vehicules'); // GET est la méthode par défaut.
+    const vehicules = await lire(reponse);
+    dessinerVehicules(vehicules);
+    remplirVehicules(vehicules);
 }
 
 function dessinerVehicules(vehicules) {
-  // Vider les anciennes cartes pour éviter les doublons.
-  champ('liste').replaceChildren();
+    // Vider les anciennes cartes pour éviter les doublons.
+    champ('liste').replaceChildren();
 
-  for (const v of vehicules) {
-    const carte = document.createElement('article');
+    for (const v of vehicules) {
+        const carte = document.createElement('article');
 
-    // Photographie : la propriété image contient le nom du fichier (ex. vehicule-1.png).
-    const photo = document.createElement('img');
-    photo.src = 'images/' + v.image;
-    photo.alt = v.marque + ' ' + v.modele;
+        // Photographie : la propriété image contient le nom du fichier (ex. vehicule-1.png).
+        const photo = document.createElement('img');
+        photo.src = 'images/' + v.image;
+        photo.alt = v.marque + ' ' + v.modele;
 
-    const titre = document.createElement('h3');
-    titre.textContent = v.marque + ' ' + v.modele;
+        const titre = document.createElement('h3');
+        titre.textContent = v.marque + ' ' + v.modele;
 
-    // textContent écrit du texte, sans l'interpréter comme du code HTML.
-    const details = document.createElement('p');
-    details.textContent = v.annee + ' · ' + v.categorie + ' · ' + v.transmission;
+        // textContent écrit du texte, sans l'interpréter comme du code HTML.
+        const details = document.createElement('p');
+        details.textContent = v.annee + ' · ' + v.categorie + ' · ' + v.transmission;
 
-    const prix = document.createElement('p');
-    prix.textContent = v.prixJour + ' $ / jour';
+        const prix = document.createElement('p');
+        prix.textContent = v.prixJour + ' $ / jour';
 
-    const dispo = document.createElement('p');
-    dispo.textContent = v.disponible ? 'Disponible' : 'Non disponible';
+        const dispo = document.createElement('p');
+        dispo.textContent = v.disponible ? 'Disponible' : 'Non disponible';
 
-    // Bouton Louer : sélectionne ce véhicule dans le formulaire de location.
-    const bouton = document.createElement('button');
-    bouton.textContent = 'Louer';
-    bouton.disabled = !v.disponible; // Impossible de louer un véhicule non disponible.
-    bouton.onclick = () => {
-      champ('vehicule').value = v._id; // La valeur des options est l'identifiant.
-      champ('jours').focus();          // Placer le curseur dans le champ des jours.
-      champ('resultat').textContent = 'Véhicule choisi : ' + v.marque + ' ' + v.modele;
-    };
+        // Bouton Louer : sélectionne ce véhicule dans le formulaire de location.
+        const bouton = document.createElement('button');
+        bouton.textContent = 'Louer';
+        bouton.disabled = !v.disponible; // Impossible de louer un véhicule non disponible.
+        bouton.onclick = () => {
+            champ('vehicule').value = v._id; // La valeur des options est l'identifiant.
+            champ('jours').focus();          // Placer le curseur dans le champ des jours.
+            champ('resultat').textContent = 'Véhicule choisi : ' + v.marque + ' ' + v.modele;
+        };
 
-    carte.append(photo, titre, details, prix, dispo, bouton);
-    champ('liste').append(carte);
-  }
+        carte.append(photo, titre, details, prix, dispo, bouton);
+        champ('liste').append(carte);
+    }
 }
 
 function remplirVehicules(vehicules) {
-  champ('vehicule').replaceChildren();
-  for (const v of vehicules) {
-    const option = document.createElement('option');
-    option.value = v._id; // On envoie l'identifiant au serveur.
-    option.textContent = v.marque + ' ' + v.modele + ' (' + v.prixJour + ' $ / jour)';
-    option.disabled = !v.disponible;
-    champ('vehicule').append(option);
-  }
+    champ('vehicule').replaceChildren();
+    for (const v of vehicules) {
+        const option = document.createElement('option');
+        option.value = v._id; // On envoie l'identifiant au serveur.
+        option.textContent = v.marque + ' ' + v.modele + ' (' + v.prixJour + ' $ / jour)';
+        option.disabled = !v.disponible;
+        champ('vehicule').append(option);
+    }
 }
 
 // =====================================================================
@@ -120,16 +120,16 @@ function remplirVehicules(vehicules) {
 // =====================================================================
 
 async function chargerClients() {
-  const reponse = await fetch('/clients');
-  const clients = await lire(reponse);
+    const reponse = await fetch('/clients');
+    const clients = await lire(reponse);
 
-  champ('client').replaceChildren();
-  for (const c of clients) {
-    const option = document.createElement('option');
-    option.value = c._id;
-    option.textContent = c.prenom + ' ' + c.nom;
-    champ('client').append(option);
-  }
+    champ('client').replaceChildren();
+    for (const c of clients) {
+        const option = document.createElement('option');
+        option.value = c._id;
+        option.textContent = c.prenom + ' ' + c.nom;
+        champ('client').append(option);
+    }
 }
 
 // =====================================================================
@@ -139,29 +139,29 @@ async function chargerClients() {
 // =====================================================================
 
 champ('clientForm').onsubmit = (event) => {
-  event.preventDefault();
-  executer(() => ajouterClient(event.target));
+    event.preventDefault();
+    executer(() => ajouterClient(event.target));
 };
 
 async function ajouterClient(formulaire) {
-  // Les champs du formulaire ont un attribut name (nom, prenom, ...).
-  // querySelector retrouve chaque champ à l'intérieur du formulaire.
-  const client = {};
-  for (const nom of ['nom', 'prenom', 'courriel', 'telephone', 'ville']) {
-    client[nom] = formulaire.querySelector('[name=' + nom + ']').value.trim();
-  }
+    // Les champs du formulaire ont un attribut name (nom, prenom, ...).
+    // querySelector retrouve chaque champ à l'intérieur du formulaire.
+    const client = {};
+    for (const nom of ['nom', 'prenom', 'courriel', 'telephone', 'ville']) {
+        client[nom] = formulaire.querySelector('[name=' + nom + ']').value.trim();
+    }
 
-  const reponse = await fetch('/clients', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' }, // Format envoyé.
-    body: JSON.stringify(client)                     // Objet JavaScript → texte JSON.
-  });
-  const nouveau = await lire(reponse); // 422 (invalide) ou 409 (courriel déjà utilisé) → catch.
+    const reponse = await fetch('/clients', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }, // Format envoyé.
+        body: JSON.stringify(client)                     // Objet JavaScript → texte JSON.
+    });
+    const nouveau = await lire(reponse); // 422 (invalide) ou 409 (courriel déjà utilisé) → catch.
 
-  formulaire.reset();                // Vider le formulaire.
-  await chargerClients();            // Actualiser la liste des clients.
-  champ('client').value = nouveau._id; // Sélectionner le nouveau client.
-  champ('resultat').textContent = 'Client ajouté : ' + nouveau.prenom + ' ' + nouveau.nom;
+    formulaire.reset();                // Vider le formulaire.
+    await chargerClients();            // Actualiser la liste des clients.
+    champ('client').value = nouveau._id; // Sélectionner le nouveau client.
+    champ('resultat').textContent = 'Client ajouté : ' + nouveau.prenom + ' ' + nouveau.nom;
 }
 
 
@@ -188,28 +188,41 @@ async function ajouterClient(formulaire) {
 // =====================================================================
 
 champ('form').onsubmit = (event) => {
-  event.preventDefault();
-  executer(creerLocation);
+    event.preventDefault();
+    executer(creerLocation);
 };
 
 async function creerLocation() {
-  // TODO 7.1 : construire l'objet à envoyer avec 3 propriétés :
-  //   client   → champ('client').value
-  //   vehicule → champ('vehicule').value
-  //   jours    → Number(champ('jours').value)
-  //   ATTENTION : sans Number(), jours est un texte ("3") et le serveur répond 422.
+    // TODO 7.1 : construire l'objet à envoyer avec 3 propriétés :
+    //   client   → champ('client').value
+    //   vehicule → champ('vehicule').value
+    //   jours    → Number(champ('jours').value)
+    //   ATTENTION : sans Number(), jours est un texte ("3") et le serveur répond 422.
+    const location = {
+        client: champ('client').value,
+        vehicule: champ('vehicule').value,
+        jours: Number(champ('jours').value),
+    }
 
-  // TODO 7.2 : envoyer l'objet avec fetch('/locations', { method: 'POST', headers, body }).
-  //   Même forme que ajouterClient (bloc 6).
+    // TODO 7.2 : envoyer l'objet avec fetch('/locations', { method: 'POST', headers, body }).
+    //   Même forme que ajouterClient (bloc 6).
+    const reponse = await fetch('/locations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }, // Format envoyé.
+        body: JSON.stringify(location)                     // Objet JavaScript → texte JSON.
+    });
 
-  // TODO 7.3 : lire la réponse avec lire(reponse) pour obtenir la location créée.
-  //   En cas d'erreur (404, 409, 422), lire() lance une erreur : executer l'affiche.
+    // TODO 7.3 : lire la réponse avec lire(reponse) pour obtenir la location créée.
+    //   En cas d'erreur (404, 409, 422), lire() lance une erreur : executer l'affiche.
+    const nouveau = await lire(reponse); // 422 (invalide) ou 409 (courriel déjà utilisé) → catch.
 
-  // TODO 7.4 : afficher le prix total calculé par le serveur dans #resultat.
-  //   Exemple : 'Location confirmée : ' + location.prixTotal + ' $'
+    // TODO 7.4 : afficher le prix total calculé par le serveur dans #resultat.
+    //   Exemple : 'Location confirmée : ' + location.prixTotal + ' $'
+    champ('resultat').textContent = 'Location confirmée : ' + nouveau.prixTotal + ' $';
 
-  // TODO 7.5 : actualiser le tableau avec await chargerLocations(1).
-  //   (La notification Socket.IO est gérée au bloc 10, pas ici.)
+    // TODO 7.5 : actualiser le tableau avec await chargerLocations(1).
+    //   (La notification Socket.IO est gérée au bloc 10, pas ici.)
+    await chargerLocations(1);
 }
 
 // =====================================================================
@@ -224,23 +237,38 @@ async function creerLocation() {
 // =====================================================================
 
 async function chargerLocations(page) {
-  // TODO 8.1 : faire le GET avec fetch('/locations?page=' + page), puis lire(reponse).
+    // TODO 8.1 : faire le GET avec fetch('/locations?page=' + page), puis lire(reponse).
+    const reponse = await fetch('/locations?page=' + page);
+    const donnees = await lire(reponse);
 
-  // TODO 8.2 : mémoriser la page reçue dans pageActuelle (donnees.page).
+    // TODO 8.2 : mémoriser la page reçue dans pageActuelle (donnees.page).
+    pageActuelle = donnees.page;
 
-  // TODO 8.3 : vider la liste avec champ('locations').replaceChildren().
+    // TODO 8.3 : vider la liste avec champ('locations').replaceChildren().
+    champ('locations').replaceChildren();
 
-  // TODO 8.4 : pour chaque location de donnees.locations :
-  //   - créer un <li> avec document.createElement('li') ;
-  //   - écrire dans textContent : client · véhicule · jours · total · statut
-  //     Exemple : 'Sarah Tremblay · Toyota RAV4 · 3 jour(s) · 255 $ · Confirmée'
-  //   - l'ajouter avec champ('locations').append(li).
+    // TODO 8.4 : pour chaque location de donnees.locations :
+    //   - créer un <li> avec document.createElement('li') ;
+    //   - écrire dans textContent : client · véhicule · jours · total · statut
+    //     Exemple : 'Sarah Tremblay · Toyota RAV4 · 3 jour(s) · 255 $ · Confirmée'
+    //   - l'ajouter avec champ('locations').append(li).
+    for (const location of donnees.locations) {
+        const li = document.createElement('li');
+        li.textContent =
+            `${location.client.prenom} ${location.client.nom} · ` +
+            `${location.vehicule.marque} ${location.vehicule.modele} · ` +
+            `${location.jours} jour(s) · ${location.prixTotal} $ · ${location.statut}`;
+        champ('locations').append(li);
+    }
 
-  // TODO 8.5 : afficher 'Page X / Y' dans #page (donnees.page et donnees.pages).
+    // TODO 8.5 : afficher 'Page X / Y' dans #page (donnees.page et donnees.pages).
+    champ('page').textContent = `Page ${donnees.page} / ${donnees.pages}`;
 
-  // TODO 8.6 : empêcher d'aller au-delà des pages disponibles :
-  //   champ('prev').disabled = (page 1 ?)
-  //   champ('next').disabled = (dernière page ?)
+    // TODO 8.6 : empêcher d'aller au-delà des pages disponibles :
+    //   champ('prev').disabled = (page 1 ?)
+    //   champ('next').disabled = (dernière page ?)
+    champ('prev').disabled = donnees.page <= 1;
+    champ('next').disabled = donnees.page >= donnees.pages;
 }
 
 // =====================================================================
@@ -248,8 +276,8 @@ async function chargerLocations(page) {
 // Charger la page voisine sans recharger toute la page.
 // =====================================================================
 
-// TODO 9.1 : champ('prev').onclick → executer(() => chargerLocations(pageActuelle - 1))
-// TODO 9.2 : champ('next').onclick → executer(() => chargerLocations(pageActuelle + 1))
+champ('prev').onclick = executer(() => chargerLocations(pageActuelle - 1))
+champ('next').onclick = executer(() => chargerLocations(pageActuelle + 1))
 
 // =====================================================================
 // BLOC 10 — NOTIFICATIONS EN TEMPS RÉEL (Socket.IO)
@@ -265,6 +293,11 @@ async function chargerLocations(page) {
 // TODO 10.2 : créer un <li>, y écrire message.texte, l'ajouter dans #notifications.
 // Test : ouvrir deux onglets, créer une location dans un seul,
 //        la notification doit apparaître dans les deux.
+socket.on('nouvelleLocation', (message) => {
+  const li = document.createElement('li');
+  li.textContent = message.texte;
+  champ('notifications').append(li);
+});
 
 
 // =====================================================================
@@ -274,5 +307,4 @@ async function chargerLocations(page) {
 
 executer(chargerVehicules);
 executer(chargerClients);
-// TODO (partie 2) : retirer les // de la ligne suivante quand le bloc 8 est terminé.
-// executer(() => chargerLocations(1));
+executer(() => chargerLocations(1));
