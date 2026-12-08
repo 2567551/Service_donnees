@@ -1,75 +1,62 @@
 # AutoLoc Québec
 
-Application web de location de véhicules. Le projet utilise **Node.js**, **Express**, **MongoDB/Mongoose** et **Socket.IO**. Il comprend une interface Web, une API REST de **15 routes obligatoires** et des données de démonstration.
+Application web de location de véhicules. On utilise **Node.js**, **Express**, **MongoDB/Mongoose** et **Socket.IO**. Il y a aussi une interface Web avec une API REST de **15 routes** dont 5 avec une visualisation dans l'interface.
 
-## 1. Prérequis
+## 1. Avant démarrage
 
-Installer les logiciels suivants avant de commencer :
+logiciels à installer avant de commencer :
 
 - **Node.js** (version 18 ou plus récente) et npm.
 - **MongoDB Community Server**, démarré localement.
-- **MongoDB Database Tools** pour disposer de la commande `mongoimport` (nécessaire pour importer les données de démonstration).
+- **MongoDB Database Tools** pour la commande `mongoimport` (nécessaire pour importer les données de démonstration).
 - Un navigateur Web.
 
-La connexion MongoDB est configurée dans `src/core/database.js` :
+La connexion MongoDB est dans `src/core/database.js` :
 
 ```text
-mongodb://127.0.0.1:27017/Autoloc
+mongodb://127.0.0.1:27017/autoloc
 ```
 
-La base de données utilisée est donc `Autoloc`. Le serveur Web écoute sur le port `3000`.
+La base de données est `autoloc` et le serveur écoute sur le port `3000`.
 
-## 2. Installation du projet
+## 2. Installation
 
 1. Décompresser le fichier `AutoLoc.zip`.
-2. Ouvrir un terminal dans le dossier `AutoLoc` (le dossier qui contient `package.json`).
+2. Ouvrir un terminal dans le dossier `AutoLoc` qui contient `package.json`.
 3. Installer les dépendances :
 
 ```bash
-npm install
+npm install express
+npm install mongoose
+npm install socket.io
+```
+4. Changer le type du fichier dans `package.json` en `module` :
+
+```text
+"type": "module"
 ```
 
-Les dépendances principales (`express`, `mongoose` et `socket.io`) sont déclarées dans `package.json`.
+## 3. Création de la BD
 
-## 3. Démarrer MongoDB
+Vérifier que le service MongoDB est démarré et qu'il accepte les connexions sur `127.0.0.1:27017`.
 
-Avant de lancer l'application, vérifier que le service MongoDB est démarré et qu'il accepte les connexions sur `127.0.0.1:27017`.
+Créer ensuite la base `autoloc` ainsi que ses collections `clients`, `locations`, `vehicules` en important les données conservées dans le dossier `data/` du projet.
 
-La base `Autoloc` et les collections seront créées automatiquement par MongoDB lors de l'importation ou de l'enregistrement des premières données.
-
-## 4. Importer les données de démonstration
-
-Les fichiers JSON fournis dans `data/` contiennent les données initiales :
+Les fichiers dans `data/` avec les données initiales sont :
 
 - `data/clients.json`
 - `data/vehicules.json`
 - `data/locations.json`
 
-Ouvrir un terminal dans le dossier `AutoLoc`, puis importer les collections dans cet ordre. L'ordre est important puisque les locations font référence aux identifiants des clients et des véhicules.
+## 4. Démarrer l'application
 
-```bash
-mongoimport --uri="mongodb://127.0.0.1:27017/Autoloc" --collection=clients --file=data/clients.json --jsonArray --drop
-
-mongoimport --uri="mongodb://127.0.0.1:27017/Autoloc" --collection=vehicules --file=data/vehicules.json --jsonArray --drop
-
-mongoimport --uri="mongodb://127.0.0.1:27017/Autoloc" --collection=locations --file=data/locations.json --jsonArray --drop
-```
-
-**Attention :** l'option `--drop` supprime la collection visée avant de la réimporter. Elle est pratique pour réinitialiser les données de démonstration, mais ne doit pas être utilisée si l'on souhaite conserver les données déjà présentes.
-
-Les fichiers utilisent le format JSON étendu de MongoDB (`$oid` et `$date`), pris en charge par `mongoimport`.
-
-Si `mongoimport` n'est pas reconnu, installer les **MongoDB Database Tools**, puis rouvrir le terminal. Il est aussi possible d'importer les trois fichiers avec MongoDB Compass, en choisissant la base `Autoloc` et les collections `clients`, `vehicules` et `locations`.
-
-## 5. Démarrer l'application
-
-Dans le dossier `AutoLoc`, exécuter :
+Dans le terminal du dossier `AutoLoc`, exécuter :
 
 ```bash
 node server.js
 ```
 
-Le serveur se connecte d'abord à MongoDB, puis démarre le serveur HTTP et Socket.IO. Lorsque le démarrage est réussi, le terminal affiche :
+Le serveur se connecte à MongoDB, puis démarre le serveur HTTP et Socket.IO. Lorsque le démarrage est réussi, le terminal affiche :
 
 ```text
 API : http://localhost:3000
@@ -83,57 +70,60 @@ L'interface permet de consulter les véhicules, d'ajouter un client, de créer u
 
 Pour arrêter le serveur, utiliser `Ctrl + C` dans le terminal.
 
-## 6. Les 15 routes de l'API (obligatoires)
+## 5. Les 15 routes de l'API
 
-Les routes sont réparties en trois groupes de cinq. Elles sont montées dans `app.js` avec les préfixes `/clients`, `/vehicules` et `/locations`.
-
-### Clients — 5 routes
-
-| Méthode | Adresse | Fonction |
-|---|---|---|
-| GET | `/clients` | Obtenir la liste des clients |
-| GET | `/clients/:id` | Obtenir un client par son identifiant |
-| POST | `/clients` | Ajouter un client |
-| PATCH | `/clients/:id` | Modifier les champs transmis d'un client |
-| DELETE | `/clients/:id` | Supprimer un client s'il n'est associé à aucune location |
+Les routes sont réparties selon un model de 5 routes par collection. Elles sont utilisées dans `app.js` avec les préfixes `/clients`, `/vehicules` et `/locations`.
 
 ### Véhicules — 5 routes
 
-| Méthode | Adresse | Fonction |
-|---|---|---|
-| GET | `/vehicules` | Obtenir la liste des véhicules |
-| GET | `/vehicules/:id` | Obtenir un véhicule par son identifiant |
-| POST | `/vehicules` | Ajouter un véhicule |
-| PATCH | `/vehicules/:id` | Modifier les champs transmis d'un véhicule |
-| DELETE | `/vehicules/:id` | Supprimer un véhicule s'il n'est associé à aucune location |
+| Méthode | Adresse | Fonction | Interface |
+|---|---|---|---|
+| GET | `/vehicules` | Lister tout les véhicules | Oui |
+| GET | `/vehicules/:id` | Lister un véhicule par son identifiant | Non |
+| POST | `/vehicules` | Créer un véhicule | Non |
+| PATCH | `/vehicules/:id` | Modifier les champs transmis d'un véhicule | Non |
+| DELETE | `/vehicules/:id` | Supprimer un véhicule | Non |
+
+### Clients — 5 routes
+
+| Méthode | Adresse | Fonction | Interface |
+|---|---|---|---|
+| GET | `/clients` | Lister tout les clients | Oui |
+| GET | `/clients/:id` | Lister un client par son identifiant | Non |
+| POST | `/clients` | Créer un client | Oui |
+| PATCH | `/clients/:id` | Modifier les champs transmis d'un client | Non |
+| DELETE | `/clients/:id` | Supprimer un client | Non |
 
 ### Locations — 5 routes
 
-| Méthode | Adresse | Fonction |
-|---|---|---|
-| GET | `/locations` | Obtenir les locations avec pagination |
-| GET | `/locations/:id` | Obtenir une location par son identifiant |
-| POST | `/locations` | Créer une location |
-| PATCH | `/locations/:id` | Modifier le statut d'une location |
-| DELETE | `/locations/:id` | Supprimer une location |
+| Méthode | Adresse | Fonction | Interface |
+|---|---|---|---|
+| GET | `/locations` | Lister tout locations avec pagination | Oui | 
+| GET | `/locations/:id` | Lister une location par son identifiant | Non |
+| POST | `/locations` | Créer une location | Oui |
+| PATCH | `/locations/:id` | Modifier seulement le statut d'une location | Non |
+| DELETE | `/locations/:id` | Supprimer une location | Non |
 
-**Total : 15 routes.** Les trois groupes de routes sont enregistrés dans `app.js`. Pour tester les routes qui nécessitent un corps de requête (`POST` et `PATCH`), utiliser un client HTTP comme Postman ou Insomnia, avec le contenu au format JSON et l'en-tête `Content-Type: application/json`.
+**Total : 15 routes.** Pour tester les routes avec un corps de requête (`POST` et `PATCH`), utiliser un client HTTP comme Postman ou ThunderClient, avec le contenu au format JSON.
 
-### Quelques règles de fonctionnement
+### Quelques règles pour les testes
 
 - Une location exige un client existant, un véhicule existant et un nombre de jours entier supérieur ou égal à 1.
 - Un véhicule non disponible ne peut pas être loué.
 - Le prix total d'une location est calculé par le serveur à partir du prix journalier et du nombre de jours.
 - Le statut d'une location doit être `Confirmée`, `Terminée` ou `Annulée`.
 - La suppression d'un client ou d'un véhicule lié à une location est refusée.
-- La liste des locations est paginée à raison de cinq locations par page.
+- La liste des locations est paginée de cinq locations par page.
 
-## 7. Structure du projet
+## 6. Structure du projet
+
+Ne contient pas le dossier `node_modules`
 
 ```text
 AutoLoc/
 ├── app.js
 ├── server.js
+├── README.md
 ├── package.json
 ├── package-lock.json
 ├── data/
@@ -145,6 +135,12 @@ AutoLoc/
 │   ├── script.js
 │   ├── style.css
 │   └── images/
+│       ├── vehicule-1.png
+│       ├── vehicule-2.png
+│       ├── vehicule-3.png
+│       ├── vehicule-4.png
+│       ├── vehicule-5.png
+│       └── vehicule-6.png
 └── src/
     ├── core/
     │   └── database.js
@@ -172,15 +168,14 @@ AutoLoc/
 - `public/` : contient l'interface Web, ses scripts, ses styles et ses images.
 - `data/` : contient les données de démonstration à importer.
 
-## 8. Dépannage
+## 7. Erreurs possibles
 
 | Problème | Vérification / solution |
 |---|---|
 | Erreur de connexion MongoDB | Vérifier que MongoDB est démarré et écoute sur `127.0.0.1:27017`. |
-| `npm` ou `node` n'est pas reconnu | Installer Node.js, puis rouvrir le terminal. |
+| `npm` ou `node` n'est pas reconnu | Installer Node.js |
 | `mongoimport` n'est pas reconnu | Installer MongoDB Database Tools et vérifier le PATH. |
-| Le port 3000 est déjà utilisé | Arrêter l'autre processus qui utilise ce port avant de démarrer AutoLoc. |
-| L'interface ne charge pas les données | Vérifier que le serveur est actif et que les données ont été importées dans la base `Autoloc`. |
+| L'interface ne charge pas les données | Vérifier que le serveur est actif et que les données ont été importées dans la base `autoloc`. Il est important d'avoir le même nom de BD et de connexion `127.0.0.1:27017/autoloc` |
 
 ---
 Projet **AutoLoc Québec** — guide d'installation, d'importation et de démarrage.
