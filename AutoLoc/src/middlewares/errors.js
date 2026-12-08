@@ -6,7 +6,7 @@ export function errors(err, req, res, next) {
     //CatsError:signale qu'une valeur ne peut pas être convertie au type attendu par Mongoose.
   // Par exemple, un identifiant MongoDB mal formé.
   if (err.name === 'CastError') {
-    return res.status(400).json({ code: 400, erreur: 'Identifiant invalide' });
+    return res.status(404).json({ code: 404, erreur: 'Identifiant invalide' });
   }
   // TODO 7 : traiter ValidationError avec le code 422.
   // Le false est temporaire et doit être remplacé.

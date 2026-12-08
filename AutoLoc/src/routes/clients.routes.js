@@ -14,11 +14,6 @@ router.get('/', async (req, res, next) => {
 router.get('/:id', async (req, res, next) => {
   // Essaye de récupérer le client sinon envoie une erreur
   try {
-    // Si l'id n'est pas valide
-    if (Number(req.params.id) || req.params.id === 0) {
-      return res.status(400).json({ code: 400, erreur: 'Identifiant invalide.' });
-    }
-
     // Si le client n'est pas trouvé
     const client = await trouverClient(req.params.id);
     if (!client) {
@@ -61,9 +56,6 @@ router.patch('/:id', async (req, res, next) => {
 // DELETE /clients/:id : supprimer, refusé (409) si une location l'utilise
 router.delete('/:id', async (req, res, next) => {
   try {
-    if (Number(req.params.id) || req.params.id === 0) {
-      return res.status(400).json({ code: 400, erreur: 'Identifiant invalide.' });
-    }
     if (await clientEstLie(req.params.id)) {
       return res.status(409).json({
         code: 409,
