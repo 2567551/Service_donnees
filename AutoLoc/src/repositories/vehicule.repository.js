@@ -1,3 +1,6 @@
+/*
+      Auteur            :Sevan Mbatchou
+*/
 import Vehicule from '../models/vehicule.model.js';
 import Location from '../models/location.model.js';
 
@@ -17,7 +20,7 @@ export const trouverVehicule = (id, inclureLocations = false) => {
 export const modifierVehicule = (id, donnees) =>
   Vehicule.findByIdAndUpdate(id, donnees, { new: true, runValidators: true });
 
-// Nombre de locations qui utilisent ce véhicule (plus de 0 : 409).
+// Nombre de locations qui utilisent ce véhicule 
 export const vehiculeEstLie = (id) => Location.countDocuments({ vehicule: id });
 
 export const supprimerVehicule = (id) => Vehicule.findByIdAndDelete(id);

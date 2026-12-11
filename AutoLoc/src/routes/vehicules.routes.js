@@ -1,3 +1,6 @@
+/*
+      Auteur            :Sevan Mbatchou
+*/
 import { Router } from 'express';
 import { creerVehicule,trouverVehicule, listerVehicule, modifierVehicule, supprimerVehicule, vehiculeEstLie } from '../repositories/vehicule.repository.js';
 const router = Router();
@@ -5,7 +8,7 @@ const router = Router();
 
 // Fonction qui retourne tout les vehicules
 router.get('/', async (req, res, next) => {
-    // Essaye de récupérer la liste sinon envoie une erreur
+    // Récupérer la liste sinon envoie une erreur
     try { res.json(await listerVehicule()); }
     catch (e) { next(e); }
 });
@@ -21,7 +24,7 @@ router.get('/:id', async (req, res, next) => {
     next(err);
   }
 });
-// POST /vehicules : créer un véhicule
+// POST /vehicules 
 router.post('/', async (req, res, next) => {
   try {
     const vehicule = await creerVehicule(req.body);
@@ -34,7 +37,7 @@ router.post('/', async (req, res, next) => {
   }
 });
 
-// PATCH /vehicules/:id : modifier les champs transmis
+// PATCH /vehicules/:id afin de modifier les champs transmis
 router.patch('/:id', async (req, res, next) => {
   try {
     const vehicule = await modifierVehicule(req.params.id, req.body);
@@ -47,7 +50,7 @@ router.patch('/:id', async (req, res, next) => {
   }
 });
 
-// DELETE /vehicules/:id : supprimer, refusé (409) si une location l'utilise
+// DELETE /vehicules/:id pour supprimer, refusé (409) si une location l'utilise
 router.delete('/:id', async (req, res, next) => {
   try {
     if (await vehiculeEstLie(req.params.id)) {
@@ -60,7 +63,7 @@ router.delete('/:id', async (req, res, next) => {
     if (!vehicule) {
       return res.status(404).json({ code: 404, erreur: 'Véhicule introuvable.' });
     }
-    res.status(204).end(); // 204 : aucun contenu
+    res.status(204).end(); 
   } catch (err) {
     next(err);
   }

@@ -1,3 +1,6 @@
+/*
+      Auteur            :Sevan Mbatchou
+*/
 import mongoose from 'mongoose';
 
 // Le schema d'un client

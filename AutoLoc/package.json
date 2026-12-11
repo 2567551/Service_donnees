@@ -1,5 +1,10 @@
 {
+  "name": "autoloc",
+  "version": "1.0.0",
   "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
   "dependencies": {
     "express": "^5.3.0",
     "mongoose": "^9.13.1",
