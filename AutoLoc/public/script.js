@@ -1,16 +1,14 @@
 /* 
 
-Sevan Mbatchou (blocs 1 à 6) : véhicules, listes déroulantes, ajout d'un client.
-Kamil Maredj (blocs 7 à 10) : location, tableau paginé, notifications.
+PARTIE 1: Sevan Mbatchou (blocs 1 à 6) : véhicules, listes déroulantes, ajout d'un client.
+PARTIE 2: Kamil Maredj (blocs 7 à 10) : location, tableau paginé, notifications.
 
 */ 
 
-// =====================================================================
-// SCRIPT.JS — CODE EXÉCUTÉ DANS LE NAVIGATEUR (AutoLoc Québec)
-// Méthode reprise de Défi Gourmand (Fetch + cartes) et de
-// Plan de gang Québec (formulaires + Socket.IO).
-// =====================================================================
 
+// =====================================================================
+// ========================= PARTIE 1 ==================================
+// =====================================================================
 
 
 // =====================================================================
@@ -152,6 +150,10 @@ async function ajouterClient(formulaire) {
     champ('client').value = nouveau._id; 
     champ('resultat').textContent = 'Client ajouté : ' + nouveau.prenom + ' ' + nouveau.nom;
 }
+
+// =====================================================================
+// ========================= PARTIE 2 ==================================
+// =====================================================================
 
 // =====================================================================
 // BLOC 7 — NOUVELLE LOCATION : POST /locations

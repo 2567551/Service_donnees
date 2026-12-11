@@ -1,3 +1,8 @@
+/*
+      Auteur           :Kamil Maredj + Sevan Mbatchou
+
+*/
+
 // middleware de gestion centralisée des erreurs dans Express.
 export function errors(err, req, res, next) {
   // Afficher le message d'erreur dans la console du serveur.

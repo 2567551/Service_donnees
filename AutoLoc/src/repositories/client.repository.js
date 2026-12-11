@@ -1,3 +1,6 @@
+/*
+      Auteur            :Kamil Maredj
+*/
 import Client from '../models/client.model.js';
 import Location from '../models/location.model.js';
 

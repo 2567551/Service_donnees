@@ -1,3 +1,6 @@
+/*
+      Auteur            :Kamil Maredj
+*/
 import Location from '../models/location.model.js';
 
 // Les champs liés à afficher avec chaque location
