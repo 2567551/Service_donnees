@@ -1,3 +1,6 @@
+/*
+      Auteur            :Kamil Maredj
+*/
 import mongoose from 'mongoose';
 
 // Le schema d'un client

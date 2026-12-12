@@ -1,4 +1,6 @@
-// Importer Mongoose
+/*
+      Auteur            :Kamil Maredj
+*/
 import mongoose from 'mongoose';
 
 // Définir le schéma pour le modèle Location.

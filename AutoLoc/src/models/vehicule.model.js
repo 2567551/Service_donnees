@@ -1,5 +1,5 @@
 /*
-      Auteur            :Kamil Maredj
+      Auteur            :Sevan Mbatchou
 */
 import mongoose from 'mongoose';
 
